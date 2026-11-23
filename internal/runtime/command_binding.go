@@ -127,9 +127,6 @@ func bindCommand(ctx context.Context, sandbox Sandbox, workspace string, command
 					bound.Argv = append([]string{filepath.Join(httpBin, "git")}, bound.Argv[1:]...)
 				}
 			}
-			if binding == BindGit && command.Provider == "codex" {
-				bound.Argv = CodexRunGitArgv(bound.Argv, bound.environment)
-			}
 		case BindExtra:
 			// Missing credentials export as empty strings on purpose: a child
 			// must not inherit the AgentFlow host process's own value for a
